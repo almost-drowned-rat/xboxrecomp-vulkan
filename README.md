@@ -352,25 +352,6 @@ xboxrecomp/
 - [XBE File Format](docs/formats/xbe.md) — Xbox executable format reference
 - [Xbox Kernel Exports](docs/formats/kernel-exports.md) — All 366 kernel functions documented
 
-## How It Works
-
-The interesting parts each have their own document rather than a summary here,
-so there is one place to keep correct:
-
-- **[The Register Model](docs/technical/register-model.md)** — why the guest
-  registers are globals (and thread-local), how the guest stack is simulated,
-  and why every recompiled function is `void f(void)`.
-- **[Memory Layout](docs/technical/memory-layout.md)** — reproducing the Xbox
-  address space with `CreateFileMapping` + 28 mirror views, and why
-  `VirtualAlloc` cannot do it (mirrors must alias the same physical pages, not
-  copy them).
-- **[Indirect Call Dispatch](docs/technical/indirect-calls.md)** — `call [eax+0x10]`
-  with no compile-time target. The hardest part of any bring-up.
-- **[NV2A Shader Translation](docs/technical/nv2a-shaders.md)** — register
-  combiners and vertex microcode to HLSL, both translated at runtime and cached.
-- **[SEH and Exception Handling](docs/technical/seh-handling.md)** — how
-  `__SEH_prolog`/`__SEH_epilog` are detected per title and bridged.
-
 ## Games That Work Well As Targets
 
 Based on our experience with Burnout 3, the best candidates for Xbox static recomp share these traits:
